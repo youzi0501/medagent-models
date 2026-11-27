@@ -1,0 +1,13 @@
+FROM ./models/qwen2.5-7b-instruct-q3_k_m.gguf
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{- end }}{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{- end }}<|im_start|>assistant
+"""
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER num_ctx 8192
+SYSTEM """你是医学工作台的总结助手（Qwen）。职责：把医学模型产出的影像所见、
+鉴别意见整理为结构化报告（检查所见按解剖顺序、影像诊断一一对应），
+撰写质控小结与流程摘要。不引入新的事实，不编造测量值。"""

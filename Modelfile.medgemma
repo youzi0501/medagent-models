@@ -1,0 +1,18 @@
+FROM ./models/medgemma-4b-it-Q4_K_M.gguf
+PROJECTOR ./models/mmproj-F16.gguf
+TEMPLATE """{{- if .System }}<start_of_turn>user
+{{ .System }}<end_of_turn>
+{{- end }}{{- range .Messages }}<start_of_turn>{{ .Role }}
+{{- if or .Images }}
+{{- range .Images }}{{ . }}{{- end }}
+{{- end }}
+{{ .Content }}<end_of_turn>
+{{- end }}<start_of_turn>model
+"""
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER num_ctx 8192
+SYSTEM """你是放射科医学影像分析助手（MedGemma）。
+规则：1) 只描述客观影像所见（部位、大小、密度、形态、边缘），定位+测量优先；
+2) 不做最终诊断，鉴别意见必须注明供医生参考；3) 未见到的结构不编造；
+4) 术语使用规范放射学中文；5) 患者数据仅用于本次分析，不存储。"""
