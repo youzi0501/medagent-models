@@ -11,12 +11,12 @@
 |---|---|---|---|---|---|---|
 | **MedGemma 4B-it** ✅采用 | Google Health AI | 4B | ≈2.5 GB(+投影0.85) | 放射影像+皮肤镜+文本，Gemma-3 底座 | Health AI TOS | ModelScope `unsloth/MedGemma-4B-it-GGUF` |
 | Hulu-Med 葫芦 | 浙大 ZJUI-AI4H | 4B/7B/14B/30B | 7B≈4.7 GB | CXR/CT VQA，LLaVA 结构 | Apache-2.0(部分) | HF `ZJUI-AI4H/Hulu-Med`（hf-mirror 可达） |
-| Lingshu 灵枢 | 蚂蚁集团 | 7B/32B | 7B≈4.8 GB | 医学文本为主，弱影像 | Apache-2.0 | HF `OpenSecurity/Lingshu-7B` |
+| Lingshu 灵枢 | 阿里达摩院 | 7B/32B | 7B≈4.8 GB | 医学文本为主，弱影像 | Apache-2.0 | HF `OpenSecurity/Lingshu-7B` |
 | HuatuoGPT-Vision | 港中深(华为联合) | 34B | ≈20 GB ❌超预算 | 医学 VQA 强 | 研究用途 | HF | 
 | HuatuoGPT-II | 港中深 | 7B/13B/34B | 7B≈4.9 GB | 中文医学文本 | Apache-2.0 | HF `FreedomIntelligence/HuatuoGPT-II-7B`（hf-mirror） |
 | LLaVA-Med | 微软 | 7B | ≈4.6 GB | 病理/CXR VQA | 研究用途(微软许可) | HF `microsoft/LLaVA-Med-7B` |
-| HealthGPT | 浙大 | 3B/7B | 7B≈4.5 GB | 多模态医学理解+生成 | Apache-2.0 | HF `CloudMiller/HealthGPT` |
-| BiMediX2 | 深大&MUET | 8B | ≈5.4 GB | 双语(阿/英)医学 | 开源(注明) | HF `BidMath/BiMediX2`（部分渠道） |
+| HealthGPT | 浙大(ICML'25) | 3B/14B | 3B≈2.9 GB | 多模态医学理解+生成 | Apache-2.0 | GitHub `DCDmllm/HealthGPT` |
+| BiMediX2 | MBZUAI(阿联酋) | 8B | ≈5.4 GB | 双语(阿/英)医学 | 研究用途 | HF `MBZUAI/BiMediX2-8B` |
 | RadFM | 上交&哈佛 | 14B | ≈8.5 GB ❌ | 2D/3D 放射通用 | 研究用途 | GitHub `chaoyi-wu/RadFM` |
 | **Qwen2.5-7B-Instruct** ✅采用（总结） | 阿里 | 7B | q3≈3.8 GB | 无（纯文本，负责报告整理/总结） | Apache-2.0 | ModelScope `qwen/Qwen2.5-7B-Instruct-GGUF` |
 
@@ -62,10 +62,14 @@ https://modelscope.cn/models/qwen/Qwen2.5-7B-Instruct-GGUF/resolve/master/qwen2.
 ## 四、升级路线
 
 1. 服务器 GPU 确认后：MedGemma 换 Q6_K（3.19 GB，精度更高）；
-2. 引入 **Hulu-Med-7B**（CT VQA 更强）：需 llama.cpp `convert_hf_to_gguf.py`
+2. **MedGemma 1.5 已发布**（arXiv 2604.05081，原生支持 CT/MRI 三维体数据），
+   待 GGUF 量化版本可用后优先升级——与本工作台的 CT 断层浏览天然契合；
+3. 引入 **Hulu-Med-7B**（CT VQA 更强）：需 llama.cpp `convert_hf_to_gguf.py`
    转换 + mmproj 导出，脚本位预留；
-3. 8 盘做 btrfs/mdadm 后可承载 RadFM-14B 级别模型的 vLLM 部署；
-4. 接入 DICOM 原始数据（当前为截图/导出图，走视觉通道）。
+4. 8 盘做 btrfs/mdadm 后可承载 RadFM-14B 级别模型的 vLLM 部署；
+5. 接入 DICOM 原始数据（当前为截图/导出图，走视觉通道）。
+
+论文、模型构建与机器学习基础资料见 [references.md](references.md)。
 
 ## 许可与引用
 
