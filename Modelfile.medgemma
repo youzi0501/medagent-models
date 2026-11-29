@@ -1,5 +1,5 @@
 FROM ./models/medgemma-4b-it-Q4_K_M.gguf
-PROJECTOR ./models/mmproj-F16.gguf
+FROM ./models/mmproj-F16.gguf
 TEMPLATE """{{- if .System }}<start_of_turn>user
 {{ .System }}<end_of_turn>
 {{- end }}{{- range .Messages }}<start_of_turn>{{ .Role }}
